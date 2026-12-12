@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023530-88B7-StrictSignRegularityOfTheReciprocalGammaKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the kernel $K(x,y)=1/\\Gamma(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?\n\nFor each integer $m\\ge 1$, does there exist a sign $\\varepsilon_m\\in\\{+1,-1\\}$ for which the following inequality holds for every pair of sequences $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$?\n$$\n\\varepsilon_m\\,\\det\\!\\left[\\frac{1}{\\Gamma(x_i+y_j)}\\right]_{i,j=1}^{m}>0.\n$$",
+          "title": "Strict sign regularity of the reciprocal gamma kernel",
+          "value": "The conjecture asks whether every minor formed by increasing row and column arguments of the continuous reciprocal gamma kernel is nonzero, with a sign determined by its size alone."
+        },
+        "zh": {
+          "statement": "核 $K(x,y)=1/\\Gamma(x+y)$ 在 $(0,\\infty)\\times(0,\\infty)$ 上是否对任意阶严格符号正则？\n\n具体而言，问对每个整数 $m\\ge 1$ 是否存在符号 $\\varepsilon_m\\in\\{+1,-1\\}$，使任意两列数 $0<x_1<\\cdots<x_m$ 和 $0<y_1<\\cdots<y_m$ 都满足下列不等式。\n$$\n\\varepsilon_m\\,\\det\\!\\left[\\frac{1}{\\Gamma(x_i+y_j)}\\right]_{i,j=1}^{m}>0.\n$$",
+          "title": "倒伽马核的严格符号正则性",
+          "value": "这一猜想问的是，连续倒伽马核按递增的行、列自变量形成的各阶子式是否均非零，且符号是否只由阶数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova",
+          "Yi Zhang"
+        ],
+        "locator": "Section Three, page seven, opening paragraph of Example Six, the conjecture for the continuous reciprocal gamma kernel.",
+        "path": "README.md",
+        "prior_credit": "Karp, Vishnyakova, and Zhang report numerical verification for the continuous kernel. They cite Pólya and Szegő and Karlin for the all-orders result for the discrete inverse rising factorial kernel.",
+        "revision": "311934e89f38107fcb38a7f26d9c1ce08533f288",
+        "sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec"
+      },
+      "state": "preparing",
+      "target_digest": "a3a6f2e1ed91bfe629f3959bf2c9d4c6e0eb9e3ba12131c7cee4cd52b16ec5f4"
+    }
+  }
 }
