@@ -24,6 +24,30 @@
           "value": "这一猜想问的是，连续倒伽马核按递增的行、列自变量形成的各阶子式是否均非零，且符号是否只由阶数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper starts at order one and requires strict ordering in each tuple. Zero or negative kernel arguments and within-tuple repeats are outside the domain. Strictness excludes zero determinants.",
+        "correspondence": {
+          "conclusion": "For each positive order there is a real sign equal to positive one or negative one that makes the determinant strictly positive after multiplication, for every admissible pair of tuples.",
+          "correspondence": "The ordered finite index type represents the source ordering, the two strict monotonicity predicates preserve that order, and the entry formula uses real gamma at the sum of the row and column arguments.",
+          "definitions": "Definition Two dot One and equation three on page three define sign regularity using the determinant of ordered row and column samples and one unit sign per order. The strict version makes the signed determinant positive.",
+          "hypotheses": "The order is a positive natural number. The row and column arguments are independently chosen strictly increasing tuples of positive real numbers of that length.",
+          "reviewer": "site-review-rXDtnCcBp0FZu0dTWTV3-yntYtutKPpotPX4Tt_l4CI",
+          "scope": "The frozen proposition is the continuous conjecture in the opening paragraph of Example Six. The cited discrete result and the endpoint question for inverse factorial series are separate statements.",
+          "source_statement": "Example Six on page seven of the March 2025 arXiv revision asks for strict sign regularity of every order for the continuous reciprocal gamma kernel on the positive real quadrant."
+        },
+        "dependencies": "The statement uses Mathlib's real gamma, finite ordinal order and real matrix determinant. The paper's Definition Two dot One supplies the mathematical meaning of strict sign regularity.",
+        "domains": "Both kernel arguments range over the open positive real half-line and the gamma input is their positive sum. The two finite index sets each have the chosen positive size.",
+        "evidence": {
+          "audit_sha256": "7861ec3436d9cdf46fcb0988e963bc61ea37dbf835d9a36d6acecd242acc7442",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2769820f30a3f4204761cf8ac4f4ff71e8562396b10dce5db1a0ec9ab09b3667"
+        },
+        "nonvacuity": "For each positive size, both tuples can be taken as the increasing list of the first positive integers. In particular, order one includes the pair of arguments both equal to one.",
+        "preparer": "site-publication-311934e89f38107fcb38a7f26d9c1ce08533f288",
+        "reviewer": "site-review-rXDtnCcBp0FZu0dTWTV3-yntYtutKPpotPX4Tt_l4CI",
+        "source_sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec",
+        "target_digest": "a3a6f2e1ed91bfe629f3959bf2c9d4c6e0eb9e3ba12131c7cee4cd52b16ec5f4"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -36,7 +60,7 @@
         "revision": "311934e89f38107fcb38a7f26d9c1ce08533f288",
         "sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3a6f2e1ed91bfe629f3959bf2c9d4c6e0eb9e3ba12131c7cee4cd52b16ec5f4"
     }
   }
