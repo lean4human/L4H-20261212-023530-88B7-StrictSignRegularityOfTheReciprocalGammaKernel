@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero arguments and negative arguments fall outside the open half-lines, so no gamma pole is encountered and the Lean quotient has its ordinary meaning.",
+      "clause": "kernel-and-domain",
+      "conclusion": "The matrix built from the continuous kernel is the one tested by the signed determinant inequality in the source.",
+      "definitions": "The matrix entry is one divided by Euler's real gamma function at the sum of the row argument and the column argument.",
+      "dependencies": "The target uses real gamma, real division and the determinant of a real matrix, all provided by the Mathlib import.",
+      "hypotheses": "Both coordinates lie on the open positive real half-line in Example Six, so the sum supplied to the gamma function is positive.",
+      "nonvacuity": "For any positive order, taking a row point and a column point equal to one plus their respective zero-based index gives admissible data.",
+      "quantifiers": "At the chosen order Lean ranges over two independent real tuples and places the positivity hypotheses on every coordinate of each tuple.",
+      "scope_and_credit": "The three paper authors propose the continuous kernel in Example Six on page seven, and Definition Two dot One on page three specifies the order convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included, and order zero lies outside the paper's definition. The same choice of witness serves every admissible matrix at a given positive order.",
+      "clause": "positive-order-and-common-sign",
+      "conclusion": "Each order has a common witness that makes the product of that signed determinant positive for all admissible points at that order.",
+      "definitions": "The two equality alternatives express precisely the two real unit signs in Definition Two dot One. A witness for each positive size gives a signature for any finite upper order.",
+      "dependencies": "The equivalence between a sign at each positive size and a signature up to each finite order follows by selecting the sign at each index of the finite signature.",
+      "hypotheses": "The condition that the natural number is positive matches the source lower bound of one. The two tuple hypotheses are imposed after choosing the sign.",
+      "nonvacuity": "At order one both tuples can consist of the single positive value one, yielding a positive reciprocal gamma entry that forces the positive sign.",
+      "quantifiers": "The choice of sign comes after each positive order and before both real tuples, which makes it common to every pair of tuples of that order.",
+      "scope_and_credit": "The source asserts existence of the signature via the all-orders convention. The formal target preserves this assertion with existential witnesses at each order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order constraints exclude ties within either tuple. The two tuples can share values, and each tuple has a vacuous ordering constraint at order one.",
+      "clause": "ordered-independent-samples",
+      "conclusion": "Every pair of ordered positive tuples gives the rows and columns of a matrix required to satisfy the signed determinant inequality.",
+      "definitions": "The natural order on the finite index set makes strict monotonicity equivalent to the displayed chain of strict inequalities in each tuple.",
+      "dependencies": "This clause uses the standard finite ordinal order and strict monotonicity over the real numbers under the single Mathlib import.",
+      "hypotheses": "Each tuple is strictly increasing and consists of positive real numbers, exactly as in Definition Two dot One on the stated domain.",
+      "nonvacuity": "The tuples with coordinates one plus the row index and two plus the column index satisfy positivity and strict monotonicity at each positive order.",
+      "quantifiers": "The universal quantifiers range independently over the row tuple and column tuple, with no relation required between the two tuples.",
+      "scope_and_credit": "The sampling conditions come from Definition Two dot One. The cited inverse rising factorial result restricts one argument to nonnegative integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero determinant fails the strict test. For order one the determinant reduces to the single reciprocal gamma entry.",
+      "clause": "strict-signed-determinant",
+      "conclusion": "Lean writes zero less than the signed determinant, which is the same strict direction as the paper's strict version of equation three.",
+      "definitions": "The finite matrix constructor uses the row index for x and the column index for y. Lean's zero-based index set has the same increasing order as the source indices from one through the size.",
+      "dependencies": "The inequality uses the ordinary real determinant over a finite square matrix and multiplication by the same real sign for that order.",
+      "hypotheses": "The strict determinant test is conditional on the two order constraints and two positivity constraints, with the sign restricted to the two real units.",
+      "nonvacuity": "The tuple hypotheses have witnesses at each positive order, so the strict inequality imposes an actual determinant condition in every order.",
+      "quantifiers": "For each positive order the chosen sign is applied to the determinant for every admissible pair of row and column samples.",
+      "scope_and_credit": "The strict direction comes from Definition Two dot One. The all-orders claim for the positive real quadrant is the conjecture in Example Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2769820f30a3f4204761cf8ac4f4ff71e8562396b10dce5db1a0ec9ab09b3667",
+  "repository": "lean4human/L4H-20261212-023530-88B7-StrictSignRegularityOfTheReciprocalGammaKernel",
+  "reviewer_operation": "site-review-rXDtnCcBp0FZu0dTWTV3-yntYtutKPpotPX4Tt_l4CI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the opening paragraph of Example Six on page seven and the full definition, equation three and all-orders convention on page three against the frozen README and Target. The continuous reciprocal gamma kernel, both open positive domains, every positive order, one common real unit sign per order, both independently chosen ordered samples and the strict determinant inequality are all present. The numerical verification, cited discrete theorem and later inverse factorial endpoint question are distinct from the proposed continuous assertion.",
+  "source_digest": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec",
+  "target_id": "proposition"
+}

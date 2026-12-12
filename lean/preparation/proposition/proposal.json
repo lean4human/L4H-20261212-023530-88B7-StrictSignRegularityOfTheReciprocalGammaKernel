@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the kernel $K(x,y)=1/\\Gamma(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?",
+      "id": "kernel-and-domain",
+      "lean_fragment": "      ∀ x y : Fin m → ℝ,\n        StrictMono x → StrictMono y →\n        (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n        0 < ε * Matrix.det (Matrix.of (fun i j : Fin m => 1 / Real.Gamma (x i + y j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 1$, does there exist a sign $\\varepsilon_m\\in\\{+1,-1\\}$",
+      "id": "positive-order-and-common-sign",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →\n    ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧\n      ∀ x y : Fin m → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of sequences $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$?",
+      "id": "ordered-independent-samples",
+      "lean_fragment": "      ∀ x y : Fin m → ℝ,\n        StrictMono x → StrictMono y →\n        (∀ i, 0 < x i) → (∀ j, 0 < y j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\varepsilon_m\\,\\det\\!\\left[\\frac{1}{\\Gamma(x_i+y_j)}\\right]_{i,j=1}^{m}>0.\n$$",
+      "id": "strict-signed-determinant",
+      "lean_fragment": "0 < ε * Matrix.det (Matrix.of (fun i j : Fin m => 1 / Real.Gamma (x i + y j)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-311934e89f38107fcb38a7f26d9c1ce08533f288",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that each positive order has a common sign for all determinants formed by independently choosing increasing positive real row and column arguments.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova, and Yi Zhang pose the continuous conjecture and report numerical verification. They cite Pólya and Szegő and Karlin for the discrete all-orders result.",
+      "motivation": "The paper uses sign regularity to study when ratios of functional series preserve unimodality. Example Six asks whether strict sign regularity extends from the inverse rising factorial kernel to the reciprocal gamma kernel with two independent positive real arguments.",
+      "statement": "Is the kernel $K(x,y)=1/\\Gamma(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?\n\nFor each integer $m\\ge 1$, does there exist a sign $\\varepsilon_m\\in\\{+1,-1\\}$ for which the following inequality holds for every pair of sequences $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$?\n$$\n\\varepsilon_m\\,\\det\\!\\left[\\frac{1}{\\Gamma(x_i+y_j)}\\right]_{i,j=1}^{m}>0.\n$$",
+      "title": "Strict sign regularity of the reciprocal gamma kernel"
+    },
+    "zh": {
+      "contribution": "Lean 命题把每个正整数阶的符号放在两列取点之前选定，要求该符号乘以任意两列递增正实数所形成的行列式均为正。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 和 Yi Zhang 提出连续核的猜想并报告数值核验。他们引用 Pólya、Szegő 和 Karlin 的著作说明离散核的任意阶结果。",
+      "motivation": "论文用符号正则性研究函数级数的比值何时保持单峰性。例六在逆上升阶乘核的结果基础上，询问两个自变量独立取正实数的倒伽马核是否在任意阶都严格符号正则。",
+      "statement": "核 $K(x,y)=1/\\Gamma(x+y)$ 在 $(0,\\infty)\\times(0,\\infty)$ 上是否对任意阶严格符号正则？\n\n具体而言，问对每个整数 $m\\ge 1$ 是否存在符号 $\\varepsilon_m\\in\\{+1,-1\\}$，使任意两列数 $0<x_1<\\cdots<x_m$ 和 $0<y_1<\\cdots<y_m$ 都满足下列不等式。\n$$\n\\varepsilon_m\\,\\det\\!\\left[\\frac{1}{\\Gamma(x_i+y_j)}\\right]_{i,j=1}^{m}>0.\n$$",
+      "title": "倒伽马核的严格符号正则性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023530-88B7-StrictSignRegularityOfTheReciprocalGammaKernel",
+  "review_scope": {
+    "boundary_cases": "The paper starts at order one and requires strict ordering in each tuple. Zero or negative kernel arguments and within-tuple repeats are outside the domain. Strictness excludes zero determinants.",
+    "correspondence": {
+      "conclusion": "For each positive order there is a real sign equal to positive one or negative one that makes the determinant strictly positive after multiplication, for every admissible pair of tuples.",
+      "correspondence": "The ordered finite index type represents the source ordering, the two strict monotonicity predicates preserve that order, and the entry formula uses real gamma at the sum of the row and column arguments.",
+      "definitions": "Definition Two dot One and equation three on page three define sign regularity using the determinant of ordered row and column samples and one unit sign per order. The strict version makes the signed determinant positive.",
+      "hypotheses": "The order is a positive natural number. The row and column arguments are independently chosen strictly increasing tuples of positive real numbers of that length.",
+      "reviewer": "site-review-rXDtnCcBp0FZu0dTWTV3-yntYtutKPpotPX4Tt_l4CI",
+      "scope": "The frozen proposition is the continuous conjecture in the opening paragraph of Example Six. The cited discrete result and the endpoint question for inverse factorial series are separate statements.",
+      "source_statement": "Example Six on page seven of the March 2025 arXiv revision asks for strict sign regularity of every order for the continuous reciprocal gamma kernel on the positive real quadrant."
+    },
+    "dependencies": "The statement uses Mathlib's real gamma, finite ordinal order and real matrix determinant. The paper's Definition Two dot One supplies the mathematical meaning of strict sign regularity.",
+    "domains": "Both kernel arguments range over the open positive real half-line and the gamma input is their positive sum. The two finite index sets each have the chosen positive size.",
+    "nonvacuity": "For each positive size, both tuples can be taken as the increasing list of the first positive integers. In particular, order one includes the pair of arguments both equal to one.",
+    "preparer": "site-publication-311934e89f38107fcb38a7f26d9c1ce08533f288",
+    "reviewer": "site-review-rXDtnCcBp0FZu0dTWTV3-yntYtutKPpotPX4Tt_l4CI",
+    "source_sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec",
+    "target_digest": "a3a6f2e1ed91bfe629f3959bf2c9d4c6e0eb9e3ba12131c7cee4cd52b16ec5f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Three, page seven, opening paragraph of Example Six, the conjecture for the continuous reciprocal gamma kernel.",
+    "path": "README.md",
+    "prior_credit": "Karp, Vishnyakova, and Zhang report numerical verification for the continuous kernel. They cite Pólya and Szegő and Karlin for the all-orders result for the discrete inverse rising factorial kernel.",
+    "revision": "311934e89f38107fcb38a7f26d9c1ce08533f288",
+    "sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec"
+  },
+  "source_digest": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec",
+  "sources": {
+    "README.md": {
+      "sha256": "046686f7900203910fab5da92b19d939e7b931833eedd5369a65f9f98ea66dec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧\n      ∀ x y : Fin m → ℝ,\n        StrictMono x → StrictMono y →\n        (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n        0 < ε * Matrix.det (Matrix.of (fun i j : Fin m => 1 / Real.Gamma (x i + y j)))\n",
+    "state": "preparing",
+    "target_digest": "a3a6f2e1ed91bfe629f3959bf2c9d4c6e0eb9e3ba12131c7cee4cd52b16ec5f4"
+  },
+  "target_id": "proposition"
+}
